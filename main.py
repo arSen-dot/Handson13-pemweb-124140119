@@ -13,6 +13,7 @@ Dikerjakan dari starter P13 (TODO 1 dan TODO 2):
   keluarannya dengan Pydantic — gagal = 502, tidak pernah teks bebas.
 """
 
+import asyncio
 import os
 from typing import Literal
 
@@ -93,5 +94,8 @@ async def tanya_llm(sistem: str, isi: str) -> Ringkasan:
 @app.post("/ringkas", response_model=Ringkasan)
 async def ringkas(body: TeksIn):
     if MODE == "tiruan":
+        # Jeda buatan supaya tombol Batal dan teks memuat bisa diuji
+        # (portal B3.1/B3.2: uji Batal dengan jeda buatan di mode tiruan).
+        await asyncio.sleep(8)
         return CONTOH
     return await tanya_llm(SISTEM, body.teks)
